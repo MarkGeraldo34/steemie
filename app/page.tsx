@@ -6,12 +6,13 @@ import { useState } from 'react';
 import type { CryptoIntelAgentUIMessage } from '@/lib/agents/crypto-intel-agent';
 import { ChatMessage } from '@/components/ChatMessage';
 import { PremiumRiskCheck } from '@/components/PremiumRiskCheck';
+import { PROMPT_ICONS, PromptCard, type PromptCardData } from '@/components/PromptCard';
 
-const EXAMPLE_PROMPTS = [
-  'Any solid whitelist spots opening this week?',
-  'What token sales are trending right now?',
-  'What is the personality of my Twitter handle?',
-  'Check holdings for 0x1234…abcd',
+const EXAMPLE_PROMPTS: PromptCardData[] = [
+  { category: 'Whitelist', prompt: 'Any solid whitelist spots opening this week?', icon: PROMPT_ICONS.whitelist },
+  { category: 'Token sales', prompt: 'What token sales are trending right now?', icon: PROMPT_ICONS.trend },
+  { category: 'Twitter', prompt: 'What is the personality of my Twitter handle?', icon: PROMPT_ICONS.twitter },
+  { category: 'Wallet', prompt: 'Check holdings for 0x1234…abcd', icon: PROMPT_ICONS.wallet },
 ];
 
 export default function Home() {
@@ -72,16 +73,9 @@ export default function Home() {
                   it&apos;s worth pursuing.
                 </p>
               </div>
-              <div className="grid w-full max-w-lg grid-cols-2 gap-2">
-                {EXAMPLE_PROMPTS.map(prompt => (
-                  <button
-                    key={prompt}
-                    type="button"
-                    onClick={() => setInput(prompt)}
-                    className="rounded-xl border border-white/60 bg-white/40 px-3 py-2 text-left text-sm text-zinc-700 shadow-sm backdrop-blur-md transition-colors hover:border-brand/40 hover:bg-white/60"
-                  >
-                    {prompt}
-                  </button>
+              <div className="grid w-full max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
+                {EXAMPLE_PROMPTS.map((card, index) => (
+                  <PromptCard key={card.prompt} {...card} index={index} onSelect={setInput} />
                 ))}
               </div>
               <PremiumRiskCheck />
